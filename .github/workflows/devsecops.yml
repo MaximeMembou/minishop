@@ -65,7 +65,7 @@ jobs:
           curl -sI http://localhost:8080/ | grep -i "x-content-type-options: nosniff"
           curl -sI http://localhost:8080/ | grep -i "x-frame-options"
           ! curl -sI http://localhost:8080/ | grep -iE "^server: nginx/"
-            - name: DAST (OWASP ZAP baseline)
+      - name: DAST (OWASP ZAP baseline)
         run: |
           chmod 777 "$PWD"
           docker run --rm --network host -v "$PWD:/zap/wrk:rw" \
